@@ -230,7 +230,7 @@ atTen = (LaConst 10, [BinOpL LaMinus (LaBinOp LaPlus (LaConst 2) (LaConst 3))])
 -- Составьте ответ для произвольных чисел, используя только конструкторы.
 
 atLastOperand :: Int -> Int -> Int -> (LaExpr, K)
-atLastOperand = todo "1.1 atLastOperand"
+atLastOperand x y z = (LaConst z, [BinOpR LaPlus $ LaNum y, BinOpR LaMinus $ LaNum x])
 
 
 -- 1.2. Напишите три перехода для бинарной операции. enterBinOp получает
@@ -241,13 +241,13 @@ atLastOperand = todo "1.1 atLastOperand"
 -- Для самой арифметики дана evalLaBinOp. Начните с 10 - (2 + 3).
 
 enterBinOp :: RuntimeState => LaBinOp -> LaExpr -> LaExpr -> K -> LaValue
-enterBinOp = todo "1.2 enterBinOp"
+enterBinOp op l r k = evalLaExpr l (BinOpL op r : k)
 
 afterLeft :: RuntimeState => LaBinOp -> LaExpr -> K -> LaValue -> LaValue
-afterLeft = todo "1.2 afterLeft"
+afterLeft op r k l = evalLaExpr r (BinOpR op l : k)
 
 afterRight :: RuntimeState => LaBinOp -> LaValue -> K -> LaValue -> LaValue
-afterRight = todo "1.2 afterRight"
+afterRight op l k r = k `appK` evalLaBinOp op l r
 
 
 -- 1.3. Реализуйте переход для yield. Значение уже вычислено. В стеке
